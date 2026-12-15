@@ -9,7 +9,7 @@ const data = loadLatest();
     <h1>About the data</h1>
     <p>Sound Check turns public monitoring data into a plain-language read on the Mississippi Sound: how salty and how warm
       the water is, how hard the rivers are running, how much rain has fallen upstream, and whether any of it is unusual for
-      the time of year. It updates every four hours.</p>
+      the time of year. Updates are scheduled every four hours. Runs can be delayed or missed. Check the snapshot time above the readings.</p>
 
     <h2 id="official">Official sources and what Sound Check is</h2>
     <p>Sound Check is a free hobby project. It is not the system of record for anything on this site, and no agency
@@ -20,7 +20,7 @@ const data = loadLatest();
       <tbody>
         <tr><td>Beach advisories and closures</td>
           <td><a href="https://beaches.mdeq.ms.gov/">MDEQ Beach Monitoring Program</a></td>
-          <td>Every four hours our pipeline reads the public map service behind MDEQ's site and republishes each beach's status. We do not interpret sample results or issue advisories. A beach showing clear can have had no recent sample.</td></tr>
+          <td>On each update our pipeline reads the public map service behind MDEQ's site and republishes each beach's status. We do not interpret sample results or issue advisories. A beach with no posted advisory can have had no recent sample.</td></tr>
         <tr><td>Oyster reef closures and openings</td>
           <td><a href="https://dmr.ms.gov/shellfish/">MDMR shellfish</a>, oyster information line 228-374-5167</td>
           <td>We have no feed of MDMR's open or closed status. We quote MDMR's season page (its season text, orders and days with no harvest) with the date MDMR last changed it, and draw MDMR's growing-area classes on the map, which say what kind of area each is, not whether it's open today. We read the Pearl River stage and forecast from the National Weather Service, estimate rain from Open-Meteo, and compare both with the criteria in MDMR's <a href="https://dmr.ms.gov/wp-content/uploads/2026/01/Molluscan-Shellfish-Growing-Waters-Management-Plan_12.2025-edits.pdf">management plan</a>. We never say an area is closed.</td></tr>

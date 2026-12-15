@@ -13,7 +13,7 @@ const forPaths = Object.fromEntries(data.personas.filter((p) => p.id !== persona
   ogAlt={data.history ? `Daily salinity at ${data.history.home.map((s) => s.short).join(" and ")} since ${data.history.since}, one row per year. ${data.history.takeaway ?? ""}`.trim() : undefined}>
   <script slot="head" is:inline define:vars={{ forPaths }}>
     // Someone who picked a view before goes straight to it.
-    try { const p = localStorage.getItem("sc-persona"); if (p && forPaths[p]) location.replace(forPaths[p]); } catch (e) {}
+    try { const p = localStorage.getItem("sc-persona"); if (!location.hash && !location.search && p && forPaths[p]) location.replace(forPaths[p]); } catch (e) {}
   </script>
   <Overview data={data} persona={persona} />
 </Base>

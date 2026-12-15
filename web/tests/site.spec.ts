@@ -443,10 +443,10 @@ test("the Fishing map shows wind, labeled as wind and not a current, and reduced
   await expect(page.locator("canvas.map-wind")).toBeAttached();
 });
 
-test("home: headline, then map, then Signals in the DOM, and one instrument table for the readings", async ({ page }) => {
+test("home: headline, readings, map, then Signals in the DOM, and one instrument table for the readings", async ({ page }) => {
   await page.goto("");
   const order = await page.locator(".console > *").evaluateAll((els) => els.map((e) => e.className.split(" ")[0]));
-  expect(order).toEqual(["brief", "sound", "rail"]);
+  expect(order).toEqual(["brief", "readouts", "sound", "rail"]);
   const table = page.locator("table.instr");
   await expect(table).toHaveCount(1);
   await expect(table.getByRole("columnheader", { name: "Out in the Sound" })).toBeVisible();
@@ -512,4 +512,33 @@ test("a section whose source is down says so and points to the agency, in both t
     const axe = await new AxeBuilder({ page }).include("[data-unavailable]").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
     expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical"), scheme).toEqual([]);
   }
+});
+
+test("a saved view respects shared links and briefing shortcuts resolve", async ({ page, isMobile }) => {
+  await page.goto("");
+  await page.locator('[data-persona="fish"]').click();
+  await expect(page).toHaveURL(/\/for\/fish\/$/);
+  await page.goto("#sound-map");
+  await expect(page.locator('[data-persona="general"]')).toHaveAttribute("aria-current", "page");
+  const targets = await page.locator(".brief-links a").evaluateAll((links) =>
+    links.map((a) => !!document.querySelector(a.getAttribute("href")!)));
+  expect(targets.length).toBeGreaterThanOrEqual(2);
+  expect(targets.every(Boolean)).toBe(true);
+  if (isMobile) {
+    const top = (selector: string) => page.locator(selector).evaluate(el => el.getBoundingClientRect().top);
+    expect(await top("#headline")).toBeLessThan(await top(".readouts"));
+  }
+});
+
+test("an open page warns after six hours even without another deployment", async ({ page, request }) => {
+  const latest = await (await request.get("data/ms/latest.json")).json();
+  const built = Date.parse(latest.generated_at);
+  await page.clock.install({ time: built + 359 * 60000 });
+  await page.goto("");
+  const warning = page.locator("[data-warn]");
+  await expect(warning).not.toContainText("snapshot may be out of date");
+  await page.clock.fastForward(61000);
+  await expect(warning).toBeVisible();
+  await expect(warning).toContainText("snapshot may be out of date");
+  await expect(warning.locator("a")).toHaveAttribute("href", /about\/#official$/);
 });

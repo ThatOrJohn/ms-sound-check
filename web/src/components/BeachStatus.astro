@@ -12,16 +12,17 @@ const byCounty = Object.entries(
     return acc;
   }, {}),
 );
-const label = { clear: "Clear", advisory: "Advisory", closure: "Closed" } as const;
+const label = { clear: "No advisory", advisory: "Advisory", closure: "Closed" } as const;
 const short = (iso: string | null) => (iso ? fmtDate(iso, { month: "short", day: "numeric" }) : null);
 const detail = (s: BeachStation) => beachDetail(s) + (s.from && s.to ? ` Covers ${s.from} to ${s.to}.` : "");
 const summary = flagged.length === 0
-  ? `All ${beaches.total} monitored beaches are clear for swimming.`
-  : `${flagged.length} of ${beaches.total} beaches ${flagged.length === 1 ? "has" : "have"} an advisory or closure. The rest are clear.`;
+  ? `MDEQ reported no advisories or closures at the ${beaches.total} monitored beaches.`
+  : `${flagged.length} of ${beaches.total} beaches ${flagged.length === 1 ? "has" : "have"} an advisory or closure.`;
 ---
 <section class="group beaches" aria-labelledby="g-beaches">
   <h2 id="g-beaches">Beaches</h2>
   <OfficialSources data={data} only="beaches" />
+  <p><a href={beaches.link ?? "https://beaches.mdeq.ms.gov/"}>MDEQ beach map</a>{beaches.fetched_at && ` · Checked ${fmtDate(beaches.fetched_at, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago", timeZoneName: "short" })}`}</p>
   <p>{beaches.latest_sample ? `${summary} Most recent sample ${short(beaches.latest_sample)}.` : summary}</p>
 
   {flagged.length > 0 && (

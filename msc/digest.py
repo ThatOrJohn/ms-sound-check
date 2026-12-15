@@ -49,7 +49,7 @@ def compose(region: Region, latest: dict, now: pd.Timestamp) -> dict:
     b = latest.get("beaches")
     if b and b.get("total") and "beaches" not in headline:
         flagged = b["counts"]["advisory"] + b["counts"]["closure"]
-        lines.append(f"All {b['total']} monitored beaches are clear for swimming, per MDEQ." if not flagged else
+        lines.append(f"MDEQ reported no advisories or closures at the {b['total']} monitored beaches." if not flagged else
                      f"MDEQ has {flagged} of {b['total']} monitored beaches under an advisory or closure.")
     sim = latest.get("similar_years")
     if sim and sim.get("years"):

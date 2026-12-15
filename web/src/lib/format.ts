@@ -17,7 +17,7 @@ type BeachDetail = Partial<Pick<BeachStation, "status" | "reason" | "since" | "d
 /** "Swimming advisory for high bacteria since Oct 24 (5 days so far)." Shared by the Beaches section and map popups. */
 export function beachDetail(s: BeachDetail): string {
   const short = (iso: string) => fmtDate(iso, { month: "short", day: "numeric" });
-  if (s.status === "clear") return `Clear for swimming.${s.last_sample ? ` Last sampled ${short(s.last_sample)}.` : ""}`;
+  if (s.status === "clear") return `No advisory or closure reported.${s.last_sample ? ` Last sampled ${short(s.last_sample)}.` : ""}`;
   let t = `${s.status === "closure" ? "Closed" : "Swimming advisory"} for ${s.reason ?? "high bacteria"}`;
   if (s.since) t += ` since ${short(s.since)}`;
   if (s.days_flagged && s.days_flagged > 1) t += ` (${s.days_flagged} days so far)`;

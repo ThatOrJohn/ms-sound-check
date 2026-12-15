@@ -725,7 +725,7 @@ export default function SoundMap({ stations, rivers, ungauged = NO_RIVERS, basem
         })}
         {layers.beaches && beachesUrl && (
           <ul className="beach-key" aria-label="Beach status key">
-            <li><span className="swatch" data-status="clear" />Clear</li>
+            <li><span className="swatch" data-status="clear" />No advisory</li>
             <li><span className="swatch" data-status="advisory" />Advisory</li>
             <li><span className="swatch" data-status="closure" />Closed</li>
           </ul>

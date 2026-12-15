@@ -46,3 +46,9 @@ def test_post_text_fits():
     assert digest.post_text(e) == "x" * 250 + " " + "y" * 40          # the next line would pass 300: stop there
     assert digest.post_text({"headline": "w " * 200, "lines": []}).endswith("…")
     assert len(digest.post_text({"headline": "w " * 200, "lines": []})) <= digest.POST_MAX
+
+
+def test_beach_summary_reports_posted_status(region):
+    latest = {**LATEST, "beaches": {"total": 21, "counts": {"advisory": 0, "closure": 0}}}
+    entry = digest.compose(region, latest, at("2026-10-30 06:17"))
+    assert entry["lines"][-1] == "MDEQ reported no advisories or closures at the 21 monitored beaches."

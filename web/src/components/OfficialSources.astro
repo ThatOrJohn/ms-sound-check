@@ -18,7 +18,7 @@ const rows: { topic: Topic; what: string; who: string; href: string; link: strin
   {
     topic: "beaches", what: "Beach advisories and closures", who: "Mississippi Department of Environmental Quality (MDEQ)",
     href: data.beaches?.link ?? "https://beaches.mdeq.ms.gov/", link: "MDEQ beach monitoring",
-    how: `We copy the status MDEQ publishes on its public map, as of ${asOf(data.beaches?.fetched_at) || pulled}. An advisory posted or lifted since then won't show here, and a beach marked clear isn't a guarantee: results come from periodic samples.`,
+    how: `We copy the status MDEQ publishes on its public map, as of ${asOf(data.beaches?.fetched_at) || pulled}. An advisory posted or lifted since then won't show here, and a beach without an advisory may have gone days since its last sample.`,
   },
   {
     topic: "oyster", what: "Oyster reef closures and openings", who: "Mississippi Department of Marine Resources (MDMR)",

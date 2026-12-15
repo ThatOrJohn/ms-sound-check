@@ -88,8 +88,20 @@ const alertCount = findings.filter((f) => SEV_RANK[f.severity] >= 2).length;
 
 <OfficialSources data={data} />
 
+<div class="console">
+  <section class="brief panel-flat" aria-labelledby="headline">
+    <p class="eyebrow">{data.region.name} · {persona.label}</p>
+    <h1 id="headline">{data.headlines[persona.id]}</h1>
+    <nav class="brief-links" aria-label="Jump to conditions">
+      <a href="#sound-map">Map</a>
+      <a href="#findings-h">Signals</a>
+      {groups.some((g) => g.kind === "beaches") && <a href={unavailable.has("beaches") ? "#g-beaches-unavailable" : "#g-beaches"}>Beaches</a>}
+      {groups.some((g) => g.kind === "fishing_outlook") && <a href={unavailable.has("fishing_outlook") ? "#g-fishing_outlook-unavailable" : "#g-fishing"}>Outlook</a>}
+    </nav>
+  </section>
+
 {tiles.length > 0 && (
-  <section class="readouts" aria-label="Key readings right now">
+  <section class="readouts" aria-label="Key readings">
     {tiles.slice(0, 6).map((t) => (
       <div class="readout" data-live={t.live}>
         <p class="readout-label">{t.href ? <a href={t.href}>{t.label}</a> : t.label}</p>
@@ -102,16 +114,7 @@ const alertCount = findings.filter((f) => SEV_RANK[f.severity] >= 2).length;
   </section>
 )}
 
-<!-- DOM order is headline, map, Signals, so phones and screen readers reach the map right after the headline (0035).
-     Wide screens place the headline and Signals in the right column with grid areas, not CSS order. -->
-<div class="console">
-  <section class="brief panel-flat" aria-labelledby="headline">
-    <p class="eyebrow">{data.region.name} · {persona.label}</p>
-    <h1 id="headline">{data.headlines[persona.id]}</h1>
-    <p class="persona-blurb">{persona.blurb}</p>
-  </section>
-
-  <figure class="sound panel-flat" aria-labelledby="sound-cap">
+  <figure id="sound-map" class="sound panel-flat" aria-labelledby="sound-cap">
     <div class="panel-title">
       <h2 class="eyebrow">Dot color: salinity (ppt)</h2>
       <span class="scale" aria-hidden="true"><span>River 0</span><span class="scale-bar"></span><span>25+ Gulf</span></span>

@@ -129,7 +129,9 @@ select, .btn {
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0;
   font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.03em; color: var(--ink-soft);
 }
-.asof-sep { opacity: .5; }
+.asof[data-late] { flex-basis: 100%; }
+.asof[data-late] .pulse::after { animation: none; }
+.asof .warn { flex-basis: 100%; margin-top: 4px; font: 600 .94rem/1.45 var(--sans); color: var(--ink); border-left: 3px solid var(--amber); padding-left: 10px; }
 .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--marker-green); flex: none; }
 .pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--marker-green); opacity: 0; animation: pulse 2.4s ease-out infinite; }
 .asof[data-late] .pulse, .asof[data-late] .pulse::after { background: var(--amber); border-color: var(--amber); }
@@ -160,9 +162,15 @@ select, .btn {
 .meter[data-pos="far"] .meter-dot { background: var(--marker-red); }
 
 /* ---------- console: map, with the headline and signals rail beside it ---------- */
-/* DOM order is headline, map, Signals (0035); wide screens place them with grid areas, not `order`. */
+.brief-links { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; font-weight: 600; }
+.brief-links a { padding: 6px 0; }
+#sound-map, #findings-h, .group h2 { scroll-margin-top: 88px; }
+.console > .readouts { grid-area: readings; margin: 0; }
 .console { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto 1fr;
   grid-template-areas: "map brief" "map rail"; gap: 20px; align-items: start; margin: 0 0 12px; }
+@media (min-width: 1081px) {
+  .console:has(> .readouts) { grid-template-rows: auto auto 1fr; grid-template-areas: "readings readings" "map brief" "map rail"; }
+}
 .console > .brief { grid-area: brief; }
 .console > .sound { grid-area: map; }
 .console > .rail { grid-area: rail; position: sticky; top: 74px; max-height: calc(100vh - 90px); }
@@ -656,8 +664,8 @@ select, .btn {
 .foot .eyebrow { margin-bottom: 8px; }
 
 @media (max-width: 1080px) {
-  .console { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: none; }
-  .console > .brief, .console > .sound, .console > .rail { grid-area: auto; }
+  .console { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: none; }
+  .console > .readouts, .console > .brief, .console > .sound, .console > .rail { grid-area: auto; }
   .console > .rail { position: static; max-height: none; }
   .brief h1 { font-size: clamp(1.35rem, 3.4vw, 1.75rem); max-width: 36ch; }
   .rail-head { position: static; }

@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Internal work is tracked in [docs/ROADMAP.md](docs/ROADMAP.md).
 
+## 2026-12-15
+### Changed
+- Phones show the headline and section shortcuts before the readings. Shared links open the requested view even if you saved another activity.
+- The snapshot time stays visible. After six hours the page warns that conditions may have changed and links to official sources.
+- Beach reports show when MDEQ was checked and distinguish an absence of posted advisories from a swimming recommendation.
+
 ## 2026-10-31
 ### Changed
 - Dauphin Island and Grand Bay on the map are now small one-line tabs at the map's edge, level with each site and pointing toward it. They follow the site as you pan and zoom and keep clear of the station labels. Hover or tap a tab for its note ([0047](docs/decisions/0047-reference-sites-as-edge-tabs.md)).

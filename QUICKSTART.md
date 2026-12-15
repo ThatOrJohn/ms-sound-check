@@ -4,7 +4,7 @@ Read this top to bottom once (10 minutes), then use the sections as a reference.
 
 ## What this is
 
-A public web page with a plain-language read on the Mississippi Sound, rebuilt automatically every
+A public web page with a plain-language read on the Mississippi Sound, scheduled for an update every
 4 hours from free public data: how salty and warm the water is, how the rivers are running, rain, wind,
 tides, beach advisories and oyster closure criteria, each compared to normal for the time of year.
 Separate views for the general public, oyster folks, shrimpers and anglers.
@@ -32,13 +32,15 @@ Separate views for the general public, oyster folks, shrimpers and anglers.
 
 ## Is it working?
 
-1. **Open the site.** The URL is under the repo's Settings → Pages. The line under the headline says when it
-   last updated. If it says "hasn't refreshed recently," something's wrong.
-2. **Repo → Actions → "Update conditions".** Green runs every 4 hours = fine. A red **health** job means
-   water data stopped updating. A red **update** job means the build or tests failed; open it and read
-   the first red step.
-3. **Scheduled runs missing entirely?** GitHub turns schedules off after 60 days without repo activity.
-   Actions tab → "Update conditions" → "Enable workflow".
+1. **Reload the site.** Check the snapshot time above the headline. The browser warns at six hours.
+2. **Open Actions → Update conditions.** Regular runs are scheduled every four hours. Between them,
+   a green run with only **check** completed means the published snapshot was under five hours old.
+   Look for the most recent successful **deploy**. Inspect **update** for build failures and **health**
+   for stale sources.
+3. **Recover a missed update.** Choose **Run workflow**, select the default branch and task **run**.
+   After deployment, reload and verify the snapshot time advanced. If schedules have stopped, check
+   whether the workflow needs re-enabling. Both the primary and [catch-up](docs/decisions/0048-missed-updates.md)
+   schedules depend on GitHub.
 
 ## Where things live
 

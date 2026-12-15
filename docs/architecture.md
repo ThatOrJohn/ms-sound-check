@@ -143,7 +143,7 @@ HTML with the current numbers already in it.
   Ctrl+scroll gestures keep the map from trapping page scroll. A west-to-east station list sits under the map
   as the accessible version.
 - **Honesty states.** Every reading can show as normal, unusual, stale ("station quiet since…") or suspect
-  ("possibly a sensor problem"). The freshness line warns if the page itself hasn't refreshed in 12 hours. A section
+  ("possibly a sensor problem"). The freshness line warns if the page itself is at least six hours old. A section
   whose source is down or unreadable is replaced by a line saying we couldn't check, with the agency's link
   ([0046](decisions/0046-one-bad-source-hides-only-its-own-section.md)).
 - **One bad source, one hidden section.** Snapshots are read through `msc/snapshots.py` (a bad file reads as missing)
@@ -158,7 +158,7 @@ sentence about the rivers and what that means for the Sound, plus a persona-spec
 
 `.github/workflows/update.yml`:
 
-- runs every 4 hours, plus a monthly normals refresh and a manual `backfill`
+- targets four-hour updates with a [catch-up check](decisions/0048-missed-updates.md) between runs, plus a monthly normals refresh and a manual `backfill`
 - keeps the data store on a `data` branch, force-pushed as a **single commit**,
   so git history doesn't grow by hundreds of MB a year (the Parquet files
   carry their own history)

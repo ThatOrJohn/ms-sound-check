@@ -3,6 +3,7 @@ name: Update conditions
 on:
   schedule:
     - cron: "18 */4 * * *" # every 4 hours, off the top of the hour
+    - cron: "31 2-23/4 * * *" # catch-up check between regular runs
     - cron: "43 7 1 * *" # monthly: recompute normals
   workflow_dispatch:
     inputs:
@@ -29,8 +30,24 @@ env:
   # steps that call USGS, so dependency installs and tests never see it.
 
 jobs:
+  check:
+    if: github.event.schedule == '31 2-23/4 * * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.snapshot.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: snapshot
+        run: python3 scripts/check_refresh.py | tee -a "$GITHUB_OUTPUT"
+
   update:
-    if: github.event.inputs.task != 'experiment'
+    needs: check
+    if: >-
+      !cancelled() && github.event.inputs.task != 'experiment' &&
+      needs.check.outputs.due != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -143,7 +160,7 @@ jobs:
 
   deploy:
     needs: update
-    if: github.event_name != 'pull_request'
+    if: ${{ !cancelled() && needs.update.result == 'success' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -156,7 +173,7 @@ jobs:
   # The page itself still deploys and shows its own staleness warning.
   health:
     needs: [update, deploy]
-    if: always() && github.event_name != 'pull_request' && github.event.inputs.task != 'experiment'
+    if: always() && needs.update.result != 'skipped' && github.event_name != 'pull_request' && github.event.inputs.task != 'experiment'
     runs-on: ubuntu-latest
     steps:
       - name: Data freshness

@@ -1,22 +1,22 @@
 ---
-import { fmtDate } from "../lib/format";
+import { fmtDate, href } from "../lib/format";
 interface Props { newest: string | null; generatedAt: string }
 const { newest, generatedAt } = Astro.props;
 const builtLabel = fmtDate(generatedAt, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago", timeZoneName: "short" } as Intl.DateTimeFormatOptions);
 ---
-{newest ? (
-  <p class="asof" data-freshness data-generated={generatedAt} data-newest={newest}>
-    <span class="pulse" aria-hidden="true"></span>
-    <span>Readings through {fmtDate(newest, { month: "short", day: "numeric" })}</span>
-    <span class="asof-sep" aria-hidden="true">·</span>
-    <span data-updated>Updated {builtLabel}</span>
-    <span class="warn" data-warn hidden></span>
-  </p>
-) : <p class="asof">No readings available yet.</p>}
+<p class="asof" data-freshness data-generated={generatedAt} data-newest={newest}>
+  <span class="pulse" aria-hidden="true"></span>
+  <time datetime={generatedAt}>Snapshot {builtLabel}</time>
+  <span data-updated></span>
+  {newest && <span>Readings through {fmtDate(newest, { month: "short", day: "numeric" })}</span>}
+  <span class="warn" data-warn hidden>
+    <span data-message></span>{" "}<a href={href("about/#official")}>Check official sources</a>
+  </span>
+  {!newest && <span>No readings available yet.</span>}
+</p>
 <script is:inline>
-  // Turns the build time into "updated 2 hours ago", and warns if the schedule has stopped. Inline, right after the
-  // line, so the text is final before the first paint and a late warning doesn't push the page down.
   (() => {
+    const coastDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Chicago" });
     function ago(ms) {
       const mins = Math.round(ms / 60000);
       if (mins < 2) return "just now";
@@ -29,17 +29,20 @@ const builtLabel = fmtDate(generatedAt, { month: "short", day: "numeric", hour: 
       document.querySelectorAll("[data-freshness]").forEach((el) => {
         const built = new Date(el.dataset.generated).getTime();
         const age = Date.now() - built;
-        const lag = Math.round((built - new Date(`${el.dataset.newest}T12:00:00`).getTime()) / 86400000);
-        el.querySelector("[data-updated]").textContent = `Updated ${ago(age)}`;
+        const today = Date.parse(coastDate.format(Date.now()));
+        const lag = (today - Date.parse(el.dataset.newest)) / 86400000;
+        el.querySelector("[data-updated]").textContent = age >= 0 ? `(${ago(age)})` : "";
         const warn = el.querySelector("[data-warn]");
-        const msg = age > 12 * 3600000 ? "This page hasn't refreshed recently, so these readings may be out of date."
-          : lag > 2 ? `The newest data is ${lag} days old.` : "";
-        warn.textContent = msg ? ` ${msg}` : "";
+        const msg = age >= 6 * 3600000
+          ? "This snapshot may be out of date. Conditions and advisories may have changed."
+          : lag > 2 ? `The newest reading is ${lag} days old.` : "";
+        warn.querySelector("[data-message]").textContent = msg;
         warn.hidden = !msg;
         el.toggleAttribute("data-late", !!msg);
       });
     }
     tick();
+    document.addEventListener("visibilitychange", tick);
     setInterval(tick, 60000);
   })();
 </script>

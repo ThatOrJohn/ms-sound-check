@@ -603,7 +603,7 @@ def _headline(region, findings, persona, asof, cards, beaches=None, oyster_watch
             if wt:
                 parts.append(wt)
         if focus[0] == "general" and beaches and beaches["total"] and not (beaches["counts"]["advisory"] or beaches["counts"]["closure"]):
-            parts.append(f"All {beaches['total']} monitored beaches are clear for swimming.")
+            parts.append(f"MDEQ reported no advisories or closures at the {beaches['total']} monitored beaches.")
         if focus[0] == "oyster" and oyster_watch and oyster_watch.get("available") and not oyster_watch.get("stale"):
             g = oyster_watch["gauge"]
             lowest = min(x["stage_ft"] for x in oyster_watch["groups"])

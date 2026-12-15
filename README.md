@@ -1,8 +1,8 @@
 # Sound Check
 
 A free, plain-language read on what the Mississippi Sound is doing: salinity, water temperature, river flow, rain,
-beach advisories, oyster closure context, shrimp notices and a fishing outlook, built on public data and updated every
-four hours.
+beach advisories, oyster closure context, shrimp notices and a fishing outlook, built on public data. Updates are scheduled every
+four hours. Check the snapshot time for delays.
 
 **Live site: <https://thatorjohn.github.io/ms-sound-check/>**
 
@@ -12,7 +12,7 @@ four hours.
 
 ## How it works
 
-- A Python pipeline (`msc/`) runs in GitHub Actions every four hours, pulls public data, and writes JSON.
+- A Python pipeline (`msc/`) pulls public data and writes JSON in GitHub Actions. A [catch-up check](docs/decisions/0048-missed-updates.md) runs between scheduled updates.
 - An Astro + React site (`web/`) renders that JSON as static pages and deploys to GitHub Pages. There is no server.
 - The accumulated data store lives on the `data` branch; sites, personas and indicators are config in `regions/ms.yaml`.
 

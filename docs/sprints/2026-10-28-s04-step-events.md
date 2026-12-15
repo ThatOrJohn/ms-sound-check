@@ -5,6 +5,7 @@
 - **Goal:** Say when the Sound's water changed all at once, and keep a single bad sensor from looking like news.
 
 ## Checklist
+- [x] December follow-up. [Missed runs, snapshot age and mobile briefing](../decisions/0048-missed-updates.md).
 - [x] Step detector and event matching ([0016](../decisions/0016-step-events-need-matching-stations.md)), `msc/models/steps.py`
 - [x] `salinity_steps` indicator in `regions/ms.yaml`; the stations involved show it on their pages
 - [x] Tuned on 1998-2026: about 5 events a year; catches Ida, the 2019 spillway closing, Francine, Zeta and October 2026
