@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Internal work is tracked in [docs/ROADMAP.md](docs/ROADMAP.md).
 
+## 2026-12-18
+### Added
+- A sitemap at `sitemap.xml` (and a `robots.txt` that points to it) so search engines can find every station and activity page ([0048](docs/decisions/0048-sitemap-as-own-endpoint.md)).
+
 ## 2026-12-15
 ### Changed
 - Phones show the headline and section shortcuts before the readings. Shared links open the requested view even if you saved another activity.

@@ -376,6 +376,17 @@ test("the weekly digest feed is valid RSS and every page links to it", async ({ 
   expect(xml).toContain("Not for navigation or harvest decisions");
 });
 
+test("the sitemap lists every page and each one loads", async ({ page, request }) => {
+  const res = await request.get("sitemap.xml");
+  expect(res.status()).toBe(200);
+  const locs = [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  expect(locs.some((p) => p.endsWith("/about/"))).toBe(true);
+  expect(locs.some((p) => /\/station\/[\w-]+\/$/.test(p))).toBe(true);
+  for (const p of locs) expect((await request.get(p)).status(), p).toBe(200);
+  const robots = await (await request.get("robots.txt")).text();
+  expect(robots).toMatch(/^Sitemap: \S+sitemap\.xml$/m);
+});
+
 // ---------- Showing the Sound (decisions 0032-0035)
 
 test("the home history pictures draw once scrolled to, keep partial years apart, and a tapped day links onward", async ({ page }) => {
