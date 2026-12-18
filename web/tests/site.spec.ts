@@ -553,3 +553,20 @@ test("an open page warns after six hours even without another deployment", async
   await expect(warning).toContainText("snapshot may be out of date");
   await expect(warning.locator("a")).toHaveAttribute("href", /about\/#official$/);
 });
+
+test("a missing page answers 404 with the Deer Island page, links home and passes axe in both themes (0049)", async ({ page }) => {
+  const res = await page.goto("no-such-page/");
+  expect(res?.status()).toBe(404);
+  await expect(page.locator("h1")).toHaveText("This page washed up on Deer Island.");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.getByRole("img", { name: /castaway on Deer Island/ })).toBeVisible();
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });   // no mid-transition colors for axe
+    const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical"), scheme).toEqual([]);
+  }
+  await page.getByRole("link", { name: "Today's conditions" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("h1")).not.toBeEmpty();
+});

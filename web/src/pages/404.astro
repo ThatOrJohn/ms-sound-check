@@ -1,0 +1,116 @@
+---
+// Not found (decision 0049): a castaway on Deer Island, in view of the Biloxi Lighthouse and with no way back.
+// GitHub Pages serves this file for any missing address, so every link here goes through href().
+// The scene is CSS-animated SVG; prefers-reduced-motion stops it (global.css) and the still frame reads on its own.
+import Base from "../layouts/Base.astro";
+import { loadLatest } from "../lib/data";
+import { href } from "../lib/format";
+const data = loadLatest();
+
+// One wave row, a wavelength wider than the scene on each side so sliding it by one wavelength loops seamlessly.
+const WL = 60;
+const wave = (y: number, amp: number) => {
+  let d = `M${-WL} ${y}`;
+  for (let x = -WL; x < 960 + WL; x += WL) d += ` q${WL / 4} ${-amp} ${WL / 2} 0 t${WL / 2} 0`;
+  return d;
+};
+const pines = [598, 628, 664, 702, 736, 778, 812, 848];
+---
+<Base title="Page not found | Sound Check" description="This page isn't here. Head back to today's Mississippi Sound conditions." regionName={data.region.name} noindex>
+  <article class="lost">
+    <figure class="lost-scene">
+      <svg viewBox="0 0 960 340" role="img" aria-labelledby="lost-title">
+        <title id="lost-title">A castaway on Deer Island waves a sign reading 404 toward the Biloxi Lighthouse. A fin circles the island and a jet ski speeds past without stopping.</title>
+        <rect class="sky" width="960" height="222" />
+        <circle class="sun" cx="840" cy="68" r="26" />
+        <g class="cloud cloud-a"><circle cx="250" cy="60" r="16" /><circle cx="272" cy="52" r="21" /><circle cx="296" cy="61" r="15" /><rect x="250" y="58" width="46" height="18" /></g>
+        <g class="cloud cloud-b"><circle cx="600" cy="92" r="11" /><circle cx="616" cy="86" r="15" /><circle cx="633" cy="93" r="10" /><rect x="600" y="91" width="33" height="12" /></g>
+
+        <rect class="sea" y="220" width="960" height="120" />
+        <g class="waves waves-a"><path d={wave(244, 5)} /></g>
+        <g class="waves waves-b"><path d={wave(318, 6)} /></g>
+
+        {/* The mainland: Biloxi's lighthouse on Highway 90, with the casinos behind. */}
+        <rect class="bldg" x="18" y="168" width="34" height="48" />
+        <rect class="bldg" x="56" y="184" width="22" height="32" />
+        <rect class="bldg" x="150" y="176" width="40" height="40" />
+        <path class="shore" d="M0 214 H206 L222 223 H0 Z" />
+        <path class="tower" d="M102 214 L118 214 L115 128 L105 128 Z" />
+        <rect class="lantern" x="103" y="116" width="14" height="12" rx="1" />
+        <path class="lantern" d="M100 117 H120 L110 106 Z" />
+        <circle class="beacon" cx="110" cy="122" r="4" />
+
+        {/* Deer Island: long, low, sand and slash pines. */}
+        <path class="sand" d="M348 222 C400 206 470 201 560 200 C680 198 820 201 946 222 Z" />
+        <path class="pine-band" d="M574 202 C640 186 760 184 892 208 C780 200 660 198 574 202 Z" />
+        {pines.map((x, i) => (
+          <g class="pine" transform={`translate(${x} ${200 - (i % 3) * 3})`}>
+            <path class="trunk" d={`M0 0 V${-46 - (i % 2) * 10}`} />
+            <ellipse cx="0" cy={-48 - (i % 2) * 10} rx="13" ry="5" />
+            <ellipse cx="2" cy={-56 - (i % 2) * 10} rx="9" ry="4" />
+            <ellipse cx="-5" cy={-40 - (i % 2) * 10} rx="8" ry="3.5" />
+          </g>
+        ))}
+
+        {/* The castaway, the sign and a signal fire. */}
+        <g transform="translate(496 204) scale(1.7)">
+          <g class="sign" transform="rotate(-4 -24 0)">
+            <path class="post" d="M-24 0 V-30" />
+            <rect class="board" x="-48" y="-54" width="48" height="24" rx="2" />
+            <text class="board-text" x="-24" y="-37" text-anchor="middle">404</text>
+          </g>
+          <path class="body" d="M-4 0 L-2 -14 M4 0 L2 -14 M0 -14 V-29 M0 -26 L-7 -17" />
+          <path class="shorts" d="M-6 -14 H6 L7 -7 L4.5 -9 L2 -6 L0 -9 L-2 -6 L-4.5 -9 L-7 -7 Z" />
+          <circle class="head" cx="0" cy="-34" r="5" />
+          <path class="hat" d="M-9 -38.5 H9 L6 -40 H-6 Z M-5 -40 L-4 -44 H4 L5 -40 Z" />
+          <g class="arm"><path class="body" d="M0 -26 L9 -41" /><circle class="head" cx="9.5" cy="-42" r="1.8" /></g>
+        </g>
+        <g transform="translate(566 203) scale(1.4)">
+          <circle class="puff puff-1" cx="0" cy="-10" r="4" />
+          <circle class="puff puff-2" cx="0" cy="-10" r="4" />
+          <circle class="puff puff-3" cx="0" cy="-10" r="4" />
+          <path class="post" d="M-6 0 L5 -5 M6 0 L-5 -5" />
+          <path class="flame" d="M-3 -3 C-4 -7 -1 -9 0 -13 C1 -9 4 -7 3 -3 Z" />
+        </g>
+
+        {/* A fin, circling. Probably a dolphin. */}
+        <g transform="translate(700 256)">
+          <g class="fin">
+            <ellipse class="ripple" cx="0" cy="0" rx="22" ry="2.5" />
+            <path class="fin-shape" d="M-14 0 C-6 -4 -2 -14 4 -22 C4 -12 8 -4 14 0 Z" />
+          </g>
+        </g>
+
+        {/* A jet ski, not stopping. */}
+        <g transform="translate(0 298)">
+          <g class="jet">
+            <path class="foam" d="M194 -2 C170 -7 148 3 112 -1" />
+            <path class="foam" d="M194 -5 L174 -18 L186 -2 Z" />
+            <path class="hull" d="M196 0 H262 C268 0 270 -4 266 -7 L236 -9 L226 -16 L210 -16 L204 -8 L196 -8 Z" />
+            <path class="body" d="M222 -16 L227 -31 M227 -27 L240 -19 L243 -23" />
+            <circle class="head" cx="229" cy="-35" r="4.5" />
+          </g>
+        </g>
+      </svg>
+    </figure>
+
+    <div class="lost-copy">
+      <span class="eyebrow">Error 404 · Page not found</span>
+      <h1>This page washed up on Deer Island.</h1>
+      <p class="lost-lede">We can see it from Highway 90, but there's no bridge out there. The link may be old, or the address may have a typo.</p>
+
+      <dl class="lost-readouts">
+        <div><dt>Page</dt><dd>Not found</dd><dd class="lost-sub">Error 404</dd></div>
+        <div><dt>Last seen</dt><dd>Deer Island</dd><dd class="lost-sub">Just off Biloxi</dd></div>
+        <div><dt>Rescue</dt><dd>Not scheduled</dd><dd class="lost-sub">The jet ski didn't stop</dd></div>
+        <div><dt>Fin</dt><dd>Probably a dolphin</dd><dd class="lost-sub">Bottlenose dolphins are common in the Sound</dd></div>
+      </dl>
+
+      <p class="lost-actions">
+        <a class="btn btn-primary" href={href()}>Today's conditions</a>
+        <a class="btn" href={href("about/")}>About the data</a>
+        <a class="btn" href="https://github.com/ThatOrJohn/ms-sound-check/issues" rel="noopener">Report a broken link</a>
+      </p>
+    </div>
+  </article>
+</Base>

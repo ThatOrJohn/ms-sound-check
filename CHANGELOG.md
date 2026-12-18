@@ -4,6 +4,7 @@ User-visible changes, newest first. Internal work is tracked in [docs/ROADMAP.md
 
 ## 2026-12-18
 ### Added
+- A proper "page not found" page. Broken links now land on Deer Island with a stranded castaway, a fin that's probably a dolphin and a jet ski that doesn't stop, plus links back to today's conditions. The animation holds still if your device asks for reduced motion ([0049](docs/decisions/0049-a-404-page-on-deer-island.md)).
 - A sitemap at `sitemap.xml` (and a `robots.txt` that points to it) so search engines can find every station and activity page ([0048](docs/decisions/0048-sitemap-as-own-endpoint.md)).
 
 ## 2026-12-15

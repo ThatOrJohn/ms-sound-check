@@ -29,6 +29,9 @@
   --sst-mild: #c9c08f;
   --sst-warm: #b5502a;
   --wind: #1d3f47;         /* wind particles on the map (decision 0034) */
+  --sand: #e9dcb8;         /* 404 scene (decision 0049) */
+  --pine: #4f6b4a;
+  --foam: #ffffff;
   --focus: #1f6fb5;
   --glass: rgba(255, 255, 255, 0.78);
   --shadow: 0 1px 2px rgba(14, 26, 30, 0.04), 0 8px 24px -12px rgba(14, 26, 30, 0.14);
@@ -45,7 +48,7 @@
     --hair: rgba(230, 237, 239, 0.08); --land: #142024; --water: #0c181d; --accent: #5cc6de;
     --marker-red: #f97066; --marker-green: #5fd08a; --amber: #f5b14c; --watch: #e2cf5b; --notice: #8fc1cb;
     --fresh: #b48c55; --brackish: #a3b06a; --gulf: #5aa3ae; --focus: #7cb8f0;
-    --sst-cool: #6f9fd8; --sst-mild: #cfc79a; --sst-warm: #e8825a; --wind: #dcedf1;
+    --sst-cool: #6f9fd8; --sst-mild: #cfc79a; --sst-warm: #e8825a; --wind: #dcedf1; --sand: #5c5440; --pine: #33493a; --foam: #cfe3e8;
     --glass: rgba(17, 30, 35, 0.74); --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -16px rgba(0, 0, 0, 0.7);
     color-scheme: dark;
   }
@@ -55,7 +58,7 @@
   --hair: rgba(230, 237, 239, 0.08); --land: #142024; --water: #0c181d; --accent: #5cc6de;
   --marker-red: #f97066; --marker-green: #5fd08a; --amber: #f5b14c; --watch: #e2cf5b; --notice: #8fc1cb;
   --fresh: #b48c55; --brackish: #a3b06a; --gulf: #5aa3ae; --focus: #7cb8f0;
-    --sst-cool: #6f9fd8; --sst-mild: #cfc79a; --sst-warm: #e8825a; --wind: #dcedf1;
+    --sst-cool: #6f9fd8; --sst-mild: #cfc79a; --sst-warm: #e8825a; --wind: #dcedf1; --sand: #5c5440; --pine: #33493a; --foam: #cfe3e8;
   --glass: rgba(17, 30, 35, 0.74); --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -16px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }
@@ -752,3 +755,72 @@ select, .btn {
   .instr-val { white-space: normal; width: 24%; }
   .instr-blurb { display: none; }
 }
+
+/* ---------- 404: a castaway on Deer Island (decision 0049) ---------- */
+.lost { max-width: var(--block); margin: 0 auto; padding: 28px 0 56px; }
+.lost-scene { margin: 0 0 28px; background: var(--paper); border: 1px solid var(--hair); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+.lost-scene svg { display: block; width: 100%; height: auto; }
+.lost .sky { fill: var(--paper-2); }
+.lost .sun { fill: var(--amber); opacity: .22; }
+.lost .cloud { fill: var(--paper); animation: lost-drift 26s ease-in-out infinite alternate; }
+.lost .cloud-b { animation-duration: 19s; animation-direction: alternate-reverse; }
+.lost .sea { fill: var(--water); }
+.lost .waves path { fill: none; stroke: var(--gulf); stroke-width: 1.5; opacity: .35; }
+.lost .waves-a { animation: lost-waves 4s linear infinite; }
+.lost .waves-b { animation: lost-waves 6s linear infinite reverse; }
+.lost .bldg { fill: color-mix(in oklab, var(--ink-soft) 30%, var(--paper-2)); }
+.lost .shore { fill: var(--land); stroke: var(--hair); }
+.lost .tower { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.5; }
+.lost .lantern { fill: var(--ink); }
+.lost .beacon { fill: var(--amber); animation: lost-blink 3s ease-in-out infinite; }
+.lost .sand { fill: var(--sand); }
+.lost .pine-band, .lost .pine ellipse { fill: var(--pine); }
+.lost .trunk, .lost .post { stroke: var(--fresh); stroke-width: 2; stroke-linecap: round; fill: none; }
+.lost .body { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.lost .head { fill: var(--ink); }
+.lost .shorts { fill: var(--accent); }
+.lost .hat { fill: var(--sand); stroke: var(--ink-soft); stroke-width: .8; }
+.lost .board { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.2; }
+.lost .board-text { font: 700 15px var(--mono); fill: var(--ink); letter-spacing: .04em; }
+.lost .arm { transform-box: fill-box; transform-origin: 0% 100%; animation: lost-wave-arm .9s ease-in-out infinite alternate; }
+.lost .flame { fill: var(--amber); transform-box: fill-box; transform-origin: 50% 100%; animation: lost-flicker .5s ease-in-out infinite alternate; }
+.lost .puff { fill: var(--ink-soft); opacity: 0; transform-box: fill-box; transform-origin: center; animation: lost-smoke 3s ease-out infinite; }
+.lost .puff-2 { animation-delay: 1s; }
+.lost .puff-3 { animation-delay: 2s; }
+.lost .fin { transform-box: fill-box; transform-origin: center; animation: lost-circle 12s ease-in-out infinite; }
+.lost .fin-shape { fill: var(--ink-soft); }
+.lost .ripple { fill: none; stroke: var(--gulf); stroke-width: 1.2; opacity: .6; }
+.lost .jet { animation: lost-zoom 9s cubic-bezier(.5, 0, .7, 1) infinite; }
+.lost .hull { fill: var(--marker-red); }
+.lost .foam { fill: var(--foam); stroke: var(--foam); stroke-width: 2.5; stroke-linecap: round; opacity: .85; }
+.lost .foam:first-child { fill: none; }
+/* Reduced motion (rule above) leaves every element at its drawn place: the still frame is the whole joke. */
+@keyframes lost-drift { to { transform: translateX(60px); } }
+@keyframes lost-waves { to { transform: translateX(-60px); } }
+@keyframes lost-blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes lost-wave-arm { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
+@keyframes lost-flicker { to { transform: scale(.8, 1.15); } }
+@keyframes lost-smoke { 0% { opacity: .55; transform: translate(0, 0) scale(.6); } 100% { opacity: 0; transform: translate(8px, -46px) scale(2); } }
+/* The fin's tip leans back, so it faces left as drawn: swim left, turn, swim right, turn. */
+@keyframes lost-circle {
+  0% { transform: translateX(150px) scaleX(1); }
+  46% { transform: translateX(-150px) scaleX(1); }
+  50% { transform: translateX(-150px) scaleX(-1); }
+  96% { transform: translateX(150px) scaleX(-1); }
+  100% { transform: translateX(150px) scaleX(1); }
+}
+/* In from off the left edge, gone off the right, then a pause before the next pass. */
+@keyframes lost-zoom { 0% { transform: translateX(-300px); } 45%, 100% { transform: translateX(860px); } }
+.lost-copy { max-width: var(--measure); }
+.lost-copy h1 { font: 650 clamp(1.6rem, 3.4vw, 2.3rem)/1.15 var(--sans); margin: 8px 0 10px; }
+.lost-lede { font-size: 1.05rem; color: var(--ink-soft); margin: 0 0 22px; }
+.lost-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 0 0 24px;
+  background: var(--hair); border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; }
+.lost-readouts > div { background: var(--paper); padding: 12px 14px; }
+.lost-readouts dt { font: 500 0.66rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.lost-readouts dd { margin: 4px 0 0; font: 600 1rem/1.3 var(--sans); letter-spacing: -0.01em; }
+.lost-readouts .lost-sub { margin-top: 2px; font: 400 0.78rem/1.35 var(--sans); color: var(--ink-soft); }
+.lost-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.lost-actions .btn { display: inline-flex; align-items: center; text-decoration: none; }
+.lost-actions .btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lost-actions .btn-primary:hover { background: color-mix(in oklab, var(--ink) 85%, var(--paper)); }

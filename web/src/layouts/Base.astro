@@ -16,8 +16,10 @@ interface Props {
   ogAlt?: string;
   /** Origins the page will fetch from early (map tiles), so the connection is ready when they're needed. */
   preconnect?: string[];
+  /** Keep the page out of search results and skip the canonical link (the 404 page is served at any address). */
+  noindex?: boolean;
 }
-const { title, description, regionName, current, ogImage, ogAlt, preconnect = [] } = Astro.props;
+const { title, description, regionName, current, ogImage, ogAlt, preconnect = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // The image changes every run under the same name, so the build time in the query keeps share caches honest.
 const ogUrl = ogImage && `${new URL(href(`og/${ogImage}.png`), Astro.site)}?v=${loadLatest().generated_at.replace(/\D/g, "").slice(0, 12)}`;
@@ -29,7 +31,7 @@ const ogUrl = ogImage && `${new URL(href(`og/${ogImage}.png`), Astro.site)}?v=${
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="google-site-verification" content="SfGs8GAvuZjZGrip5KRQcz-X9NML6B1sCrZh6osOccg" />
     {preconnect.map((o) => <link rel="preconnect" href={o} crossorigin />)}
     <link rel="icon" href={href("favicon.svg")} type="image/svg+xml" />
